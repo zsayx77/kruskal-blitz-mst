@@ -36,23 +36,25 @@ def main():
         edges = sorted(zip(nums[4::3], nums[2::3], nums[3::3]))
         parent = list(range(n))
         size = [1] * n
+        par = parent
+        sz = size
         total = 0
         taken = 0
         need = n - 1
         for w, u, v in edges:
             # find(u) with path halving
-            while parent[u] != u:
-                parent[u] = parent[parent[u]]
-                u = parent[u]
+            while par[u] != u:
+                par[u] = par[par[u]]
+                u = par[u]
             # find(v) with path halving
-            while parent[v] != v:
-                parent[v] = parent[parent[v]]
-                v = parent[v]
+            while par[v] != v:
+                par[v] = par[par[v]]
+                v = par[v]
             if u != v:
-                if size[u] < size[v]:
+                if sz[u] < sz[v]:
                     u, v = v, u
-                parent[v] = u
-                size[u] += size[v]
+                par[v] = u
+                sz[u] += sz[v]
                 total += w
                 taken += 1
                 if taken == need:
